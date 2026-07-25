@@ -1,0 +1,43 @@
+/* Theme overrides for the design token foundation */
+
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ds-color-background: #121212;
+  --ds-color-surface: #181818;
+  --ds-color-elevated: #202020;
+  --ds-color-border: rgba(255, 255, 255, 0.14);
+  --ds-color-text-primary: #f5f5f5;
+  --ds-color-text-secondary: #d4d4d8;
+  --ds-color-text-muted: #a1a1aa;
+  --ds-color-accent: #818cf8;
+  --ds-color-accent-soft: rgba(129, 140, 248, 0.2);
+  --ds-color-focus: #818cf8;
+  --ds-color-success: #4ade80;
+  --ds-color-warning: #fbbf24;
+  --ds-color-error: #f87171;
+  --ds-color-skeleton: #27272a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --ds-color-background: #121212;
+    --ds-color-surface: #181818;
+    --ds-color-elevated: #202020;
+    --ds-color-border: rgba(255, 255, 255, 0.14);
+    --ds-color-text-primary: #f5f5f5;
+    --ds-color-text-secondary: #d4d4d8;
+    --ds-color-text-muted: #a1a1aa;
+    --ds-color-accent: #818cf8;
+    --ds-color-accent-soft: rgba(129, 140, 248, 0.2);
+    --ds-color-focus: #818cf8;
+    --ds-color-success: #4ade80;
+    --ds-color-warning: #fbbf24;
+    --ds-color-error: #f87171;
+    --ds-color-skeleton: #27272a;
+  }
+}

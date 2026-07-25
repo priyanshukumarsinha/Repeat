@@ -1,0 +1,399 @@
+/* Design token foundation for Repeat */
+
+:root {
+  /* Primitive tokens */
+  --token-color-neutral-50: #f8f7f2;
+  --token-color-neutral-100: #f1efe8;
+  --token-color-neutral-200: #e4e0d4;
+  --token-color-neutral-300: #cfcab8;
+  --token-color-neutral-700: #3b3a33;
+  --token-color-neutral-800: #272521;
+  --token-color-neutral-900: #171612;
+  --token-color-white: #ffffff;
+  --token-color-black: #0f1115;
+  --token-color-accent: #4f46e5;
+  --token-color-accent-soft: #e0e7ff;
+  --token-color-success: #15803d;
+  --token-color-warning: #b45309;
+  --token-color-error: #b91c1c;
+
+  --token-font-sans: "Inter", "Segoe UI", Roboto, sans-serif;
+  --token-font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --token-font-size-xs: 0.75rem;
+  --token-font-size-sm: 0.875rem;
+  --token-font-size-md: 1rem;
+  --token-font-size-lg: 1.125rem;
+  --token-font-size-xl: 1.25rem;
+  --token-font-size-2xl: 1.5rem;
+  --token-font-size-3xl: 2rem;
+  --token-font-size-4xl: 2.5rem;
+  --token-font-weight-regular: 400;
+  --token-font-weight-medium: 500;
+  --token-font-weight-semibold: 600;
+  --token-font-weight-bold: 700;
+  --token-line-height-tight: 1.2;
+  --token-line-height-normal: 1.5;
+  --token-line-height-relaxed: 1.75;
+  --token-letter-spacing-tight: -0.02em;
+  --token-letter-spacing-normal: 0;
+  --token-letter-spacing-wide: 0.02em;
+
+  --token-space-1: 0.25rem;
+  --token-space-2: 0.5rem;
+  --token-space-3: 0.75rem;
+  --token-space-4: 1rem;
+  --token-space-5: 1.25rem;
+  --token-space-6: 1.5rem;
+  --token-space-8: 2rem;
+  --token-space-10: 2.5rem;
+  --token-space-12: 3rem;
+  --token-space-16: 4rem;
+  --token-space-20: 5rem;
+  --token-space-24: 6rem;
+  --token-space-32: 8rem;
+
+  --token-radius-sm: 0.375rem;
+  --token-radius-md: 0.75rem;
+  --token-radius-lg: 1rem;
+  --token-radius-xl: 1.5rem;
+  --token-radius-full: 9999px;
+
+  --token-shadow-sm: 0 1px 2px rgba(15, 17, 21, 0.06);
+  --token-shadow-md: 0 10px 30px rgba(15, 17, 21, 0.08);
+
+  --token-border-width: 1px;
+  --token-border-color: rgba(39, 37, 33, 0.16);
+
+  --token-duration-fast: 150ms;
+  --token-duration-normal: 220ms;
+  --token-duration-slow: 320ms;
+  --token-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --token-ease-emphasize: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --token-opacity-disabled: 0.5;
+  --token-opacity-muted: 0.72;
+  --token-opacity-overlay: 0.84;
+
+  --token-blur-sm: 8px;
+  --token-blur-md: 16px;
+  --token-blur-lg: 24px;
+
+  --token-container-sm: 36rem;
+  --token-container-md: 48rem;
+  --token-container-lg: 64rem;
+  --token-container-xl: 80rem;
+  --token-max-reading-width: 42rem;
+
+  --token-breakpoint-sm: 40rem;
+  --token-breakpoint-md: 48rem;
+  --token-breakpoint-lg: 64rem;
+  --token-breakpoint-xl: 80rem;
+
+  --token-z-base: 0;
+  --token-z-raised: 10;
+  --token-z-overlay: 20;
+  --token-z-modal: 30;
+  --token-z-tooltip: 40;
+
+  /* Semantic tokens */
+  --ds-color-background: var(--token-color-neutral-50);
+  --ds-color-surface: var(--token-color-white);
+  --ds-color-elevated: var(--token-color-white);
+  --ds-color-border: var(--token-border-color);
+  --ds-color-text-primary: var(--token-color-neutral-900);
+  --ds-color-text-secondary: var(--token-color-neutral-700);
+  --ds-color-text-muted: var(--token-color-neutral-700);
+  --ds-color-accent: var(--token-color-accent);
+  --ds-color-accent-soft: var(--token-color-accent-soft);
+  --ds-color-focus: var(--token-color-accent);
+  --ds-color-success: var(--token-color-success);
+  --ds-color-warning: var(--token-color-warning);
+  --ds-color-error: var(--token-color-error);
+  --ds-color-skeleton: var(--token-color-neutral-200);
+  --ds-color-primary: var(--token-color-accent);
+  --ds-color-primary-foreground: var(--token-color-white);
+  --ds-color-secondary: var(--token-color-neutral-100);
+  --ds-color-secondary-foreground: var(--token-color-neutral-900);
+  --ds-color-destructive: var(--token-color-error);
+  --ds-color-destructive-foreground: var(--token-color-white);
+  --ds-color-input: var(--token-color-neutral-100);
+  --ds-color-ring: var(--token-color-accent);
+  --ds-color-muted: var(--token-color-neutral-100);
+  --ds-color-muted-foreground: var(--token-color-neutral-700);
+  --ds-color-accent-foreground: var(--token-color-white);
+
+  --ds-font-family-sans: var(--token-font-sans);
+  --ds-font-family-serif: var(--token-font-serif);
+  --ds-font-size-body: var(--token-font-size-md);
+  --ds-font-size-body-large: var(--token-font-size-lg);
+  --ds-font-size-heading: var(--token-font-size-2xl);
+  --ds-font-size-display: var(--token-font-size-4xl);
+  --ds-font-weight-regular: var(--token-font-weight-regular);
+  --ds-font-weight-medium: var(--token-font-weight-medium);
+  --ds-font-weight-semibold: var(--token-font-weight-semibold);
+  --ds-font-weight-bold: var(--token-font-weight-bold);
+  --ds-line-height-body: var(--token-line-height-normal);
+  --ds-line-height-heading: var(--token-line-height-tight);
+  --ds-line-height-relaxed: var(--token-line-height-relaxed);
+  --ds-letter-spacing-tight: var(--token-letter-spacing-tight);
+  --ds-letter-spacing-normal: var(--token-letter-spacing-normal);
+  --ds-letter-spacing-wide: var(--token-letter-spacing-wide);
+
+  --ds-space-1: var(--token-space-1);
+  --ds-space-2: var(--token-space-2);
+  --ds-space-3: var(--token-space-3);
+  --ds-space-4: var(--token-space-4);
+  --ds-space-5: var(--token-space-5);
+  --ds-space-6: var(--token-space-6);
+  --ds-space-8: var(--token-space-8);
+  --ds-space-10: var(--token-space-10);
+  --ds-space-12: var(--token-space-12);
+  --ds-space-16: var(--token-space-16);
+  --ds-space-20: var(--token-space-20);
+  --ds-space-24: var(--token-space-24);
+  --ds-space-32: var(--token-space-32);
+
+  --ds-radius-sm: var(--token-radius-sm);
+  --ds-radius-md: var(--token-radius-md);
+  --ds-radius-lg: var(--token-radius-lg);
+  --ds-radius-xl: var(--token-radius-xl);
+  --ds-radius-full: var(--token-radius-full);
+
+  --ds-shadow-sm: var(--token-shadow-sm);
+  --ds-shadow-md: var(--token-shadow-md);
+
+  --ds-border-width: var(--token-border-width);
+  --ds-border-color: var(--token-border-color);
+
+  --ds-duration-fast: var(--token-duration-fast);
+  --ds-duration-normal: var(--token-duration-normal);
+  --ds-duration-slow: var(--token-duration-slow);
+  --ds-ease-standard: var(--token-ease-standard);
+  --ds-ease-emphasize: var(--token-ease-emphasize);
+
+  --ds-opacity-disabled: var(--token-opacity-disabled);
+  --ds-opacity-muted: var(--token-opacity-muted);
+  --ds-opacity-overlay: var(--token-opacity-overlay);
+
+  --ds-blur-sm: var(--token-blur-sm);
+  --ds-blur-md: var(--token-blur-md);
+  --ds-blur-lg: var(--token-blur-lg);
+
+  --ds-container-sm: var(--token-container-sm);
+  --ds-container-md: var(--token-container-md);
+  --ds-container-lg: var(--token-container-lg);
+  --ds-container-xl: var(--token-container-xl);
+  --ds-max-reading-width: var(--token-max-reading-width);
+
+  --ds-breakpoint-sm: var(--token-breakpoint-sm);
+  --ds-breakpoint-md: var(--token-breakpoint-md);
+  --ds-breakpoint-lg: var(--token-breakpoint-lg);
+  --ds-breakpoint-xl: var(--token-breakpoint-xl);
+
+  --ds-z-base: var(--token-z-base);
+  --ds-z-raised: var(--token-z-raised);
+  --ds-z-overlay: var(--token-z-overlay);
+  --ds-z-modal: var(--token-z-modal);
+  --ds-z-tooltip: var(--token-z-tooltip);
+
+  /* Exposed semantic aliases */
+  --color-background: var(--ds-color-background);
+  --color-surface: var(--ds-color-surface);
+  --color-elevated: var(--ds-color-elevated);
+  --color-border: var(--ds-color-border);
+  --color-text-primary: var(--ds-color-text-primary);
+  --color-text-secondary: var(--ds-color-text-secondary);
+  --color-text-muted: var(--ds-color-text-muted);
+  --color-accent: var(--ds-color-accent);
+  --color-accent-soft: var(--ds-color-accent-soft);
+  --color-focus: var(--ds-color-focus);
+  --color-success: var(--ds-color-success);
+  --color-warning: var(--ds-color-warning);
+  --color-error: var(--ds-color-error);
+  --color-skeleton: var(--ds-color-skeleton);
+  --color-primary: var(--ds-color-primary);
+  --color-primary-foreground: var(--ds-color-primary-foreground);
+  --color-secondary: var(--ds-color-secondary);
+  --color-secondary-foreground: var(--ds-color-secondary-foreground);
+  --color-destructive: var(--ds-color-destructive);
+  --color-destructive-foreground: var(--ds-color-destructive-foreground);
+  --color-input: var(--ds-color-input);
+  --color-ring: var(--ds-color-ring);
+  --color-muted: var(--ds-color-muted);
+  --color-muted-foreground: var(--ds-color-muted-foreground);
+  --color-accent-foreground: var(--ds-color-accent-foreground);
+
+  --font-family-sans: var(--ds-font-family-sans);
+  --font-family-serif: var(--ds-font-family-serif);
+  --font-size-body: var(--ds-font-size-body);
+  --font-size-body-large: var(--ds-font-size-body-large);
+  --font-size-heading: var(--ds-font-size-heading);
+  --font-size-display: var(--ds-font-size-display);
+  --font-weight-regular: var(--ds-font-weight-regular);
+  --font-weight-medium: var(--ds-font-weight-medium);
+  --font-weight-semibold: var(--ds-font-weight-semibold);
+  --font-weight-bold: var(--ds-font-weight-bold);
+  --line-height-body: var(--ds-line-height-body);
+  --line-height-heading: var(--ds-line-height-heading);
+  --line-height-relaxed: var(--ds-line-height-relaxed);
+  --letter-spacing-tight: var(--ds-letter-spacing-tight);
+  --letter-spacing-normal: var(--ds-letter-spacing-normal);
+  --letter-spacing-wide: var(--ds-letter-spacing-wide);
+
+  --space-1: var(--ds-space-1);
+  --space-2: var(--ds-space-2);
+  --space-3: var(--ds-space-3);
+  --space-4: var(--ds-space-4);
+  --space-5: var(--ds-space-5);
+  --space-6: var(--ds-space-6);
+  --space-8: var(--ds-space-8);
+  --space-10: var(--ds-space-10);
+  --space-12: var(--ds-space-12);
+  --space-16: var(--ds-space-16);
+  --space-20: var(--ds-space-20);
+  --space-24: var(--ds-space-24);
+  --space-32: var(--ds-space-32);
+
+  --radius-sm: var(--ds-radius-sm);
+  --radius-md: var(--ds-radius-md);
+  --radius-lg: var(--ds-radius-lg);
+  --radius-xl: var(--ds-radius-xl);
+  --radius-full: var(--ds-radius-full);
+
+  --shadow-sm: var(--ds-shadow-sm);
+  --shadow-md: var(--ds-shadow-md);
+
+  --border-width: var(--ds-border-width);
+  --border-color: var(--ds-border-color);
+
+  --duration-fast: var(--ds-duration-fast);
+  --duration-normal: var(--ds-duration-normal);
+  --duration-slow: var(--ds-duration-slow);
+  --ease-standard: var(--ds-ease-standard);
+  --ease-emphasize: var(--ds-ease-emphasize);
+
+  --opacity-disabled: var(--ds-opacity-disabled);
+  --opacity-muted: var(--ds-opacity-muted);
+  --opacity-overlay: var(--ds-opacity-overlay);
+
+  --blur-sm: var(--ds-blur-sm);
+  --blur-md: var(--ds-blur-md);
+  --blur-lg: var(--ds-blur-lg);
+
+  --container-sm: var(--ds-container-sm);
+  --container-md: var(--ds-container-md);
+  --container-lg: var(--ds-container-lg);
+  --container-xl: var(--ds-container-xl);
+  --max-reading-width: var(--ds-max-reading-width);
+
+  --breakpoint-sm: var(--ds-breakpoint-sm);
+  --breakpoint-md: var(--ds-breakpoint-md);
+  --breakpoint-lg: var(--ds-breakpoint-lg);
+  --breakpoint-xl: var(--ds-breakpoint-xl);
+
+  --z-base: var(--ds-z-base);
+  --z-raised: var(--ds-z-raised);
+  --z-overlay: var(--ds-z-overlay);
+  --z-modal: var(--ds-z-modal);
+  --z-tooltip: var(--ds-z-tooltip);
+
+  /* Compatibility aliases */
+  --background-color: var(--color-background);
+  --text-color: var(--color-text-primary);
+  --skeleton-color: var(--color-skeleton);
+}
+
+@theme {
+  --color-background: var(--ds-color-background);
+  --color-surface: var(--ds-color-surface);
+  --color-elevated: var(--ds-color-elevated);
+  --color-border: var(--ds-color-border);
+  --color-text-primary: var(--ds-color-text-primary);
+  --color-text-secondary: var(--ds-color-text-secondary);
+  --color-text-muted: var(--ds-color-text-muted);
+  --color-accent: var(--ds-color-accent);
+  --color-accent-soft: var(--ds-color-accent-soft);
+  --color-focus: var(--ds-color-focus);
+  --color-success: var(--ds-color-success);
+  --color-warning: var(--ds-color-warning);
+  --color-error: var(--ds-color-error);
+  --color-skeleton: var(--ds-color-skeleton);
+  --color-primary: var(--ds-color-primary);
+  --color-primary-foreground: var(--ds-color-primary-foreground);
+  --color-secondary: var(--ds-color-secondary);
+  --color-secondary-foreground: var(--ds-color-secondary-foreground);
+  --color-destructive: var(--ds-color-destructive);
+  --color-destructive-foreground: var(--ds-color-destructive-foreground);
+  --color-input: var(--ds-color-input);
+  --color-ring: var(--ds-color-ring);
+  --color-muted: var(--ds-color-muted);
+  --color-muted-foreground: var(--ds-color-muted-foreground);
+  --color-accent-foreground: var(--ds-color-accent-foreground);
+
+  --font-family-sans: var(--ds-font-family-sans);
+  --font-family-serif: var(--ds-font-family-serif);
+  --font-size-body: var(--ds-font-size-body);
+  --font-size-body-large: var(--ds-font-size-body-large);
+  --font-size-heading: var(--ds-font-size-heading);
+  --font-size-display: var(--ds-font-size-display);
+  --font-weight-regular: var(--ds-font-weight-regular);
+  --font-weight-medium: var(--ds-font-weight-medium);
+  --font-weight-semibold: var(--ds-font-weight-semibold);
+  --font-weight-bold: var(--ds-font-weight-bold);
+  --line-height-body: var(--ds-line-height-body);
+  --line-height-heading: var(--ds-line-height-heading);
+  --line-height-relaxed: var(--ds-line-height-relaxed);
+  --letter-spacing-tight: var(--ds-letter-spacing-tight);
+  --letter-spacing-normal: var(--ds-letter-spacing-normal);
+  --letter-spacing-wide: var(--ds-letter-spacing-wide);
+
+  --spacing-1: var(--ds-space-1);
+  --spacing-2: var(--ds-space-2);
+  --spacing-3: var(--ds-space-3);
+  --spacing-4: var(--ds-space-4);
+  --spacing-5: var(--ds-space-5);
+  --spacing-6: var(--ds-space-6);
+  --spacing-8: var(--ds-space-8);
+  --spacing-10: var(--ds-space-10);
+  --spacing-12: var(--ds-space-12);
+  --spacing-16: var(--ds-space-16);
+  --spacing-20: var(--ds-space-20);
+  --spacing-24: var(--ds-space-24);
+  --spacing-32: var(--ds-space-32);
+
+  --radius-sm: var(--ds-radius-sm);
+  --radius-md: var(--ds-radius-md);
+  --radius-lg: var(--ds-radius-lg);
+  --radius-xl: var(--ds-radius-xl);
+  --radius-full: var(--ds-radius-full);
+
+  --shadow-sm: var(--ds-shadow-sm);
+  --shadow-md: var(--ds-shadow-md);
+
+  --duration-fast: var(--ds-duration-fast);
+  --duration-normal: var(--ds-duration-normal);
+  --duration-slow: var(--ds-duration-slow);
+  --ease-standard: var(--ds-ease-standard);
+  --ease-emphasize: var(--ds-ease-emphasize);
+
+  --blur-sm: var(--ds-blur-sm);
+  --blur-md: var(--ds-blur-md);
+  --blur-lg: var(--ds-blur-lg);
+
+  --container-sm: 36rem;
+  --container-md: 48rem;
+  --container-lg: 64rem;
+  --container-xl: 80rem;
+  --max-width-reading: 42rem;
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+
+  --z-index-base: var(--ds-z-base);
+  --z-index-raised: var(--ds-z-raised);
+  --z-index-overlay: var(--ds-z-overlay);
+  --z-index-modal: var(--ds-z-modal);
+  --z-index-tooltip: var(--ds-z-tooltip);
+}

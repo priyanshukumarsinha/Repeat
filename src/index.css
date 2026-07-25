@@ -1,32 +1,20 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-
-/* css for changing background when in dark mode */
-/* and white in light mode which is default */
-/* modes are known by applying classname in root */
+@import "./styles/tokens.css";
+@import "./styles/tokens.theme.css";
 
 :root {
-    --background-color: white;
-    --text-color: black;
-    --skeleton-color: #e0e0e0;
+  color-scheme: light;
 }
 
-/* how to use this in to change backround */
 body {
-    background-color: var(--background-color);
-    color: var(--text-color);
-    margin-bottom: 100px;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --background-color: #121212;
-        --text-color: white;
-        --skeleton-color: #27272a;
-    }
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  margin-bottom: 100px;
+  font-family: var(--font-family-sans);
 }
 
 @theme {
-    --color-skeleton: var(--skeleton-color);
+  --color-skeleton: var(--ds-color-skeleton);
 }

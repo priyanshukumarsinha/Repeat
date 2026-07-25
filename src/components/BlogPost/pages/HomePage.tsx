@@ -1,84 +1,64 @@
 import { Link } from "react-router-dom";
 
+import { Button } from "../ui/button";
+import { Separator } from "../ui/separator";
+
 export const HomePage = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="max-w-2xl text-center">
-        <div className="mb-8 text-8xl">
-          🚧
-        </div>
+    <div className="min-h-screen bg-background px-4 py-8 text-text-primary sm:px-6 lg:px-8 lg:py-12">
+      <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-5xl flex-col">
+        <header className="flex items-center justify-between border-b border-border pb-6">
+          <Link to="/" className="text-sm font-medium uppercase tracking-[0.24em] text-text-secondary transition-colors hover:text-text-primary">
+            Repeat
+          </Link>
 
-        <h1 className="mb-4 text-5xl font-bold">
-          Under Construction
-        </h1>
+          <nav aria-label="Primary" className="flex items-center gap-4">
+            <Link to="/2295989" className="text-sm text-text-secondary transition-colors hover:text-text-primary">
+              Sample article
+            </Link>
+          </nav>
+        </header>
 
-        <p className="mb-8 text-zinc-500 dark:text-zinc-400 text-lg">
-          The blog is currently being assembled with an unhealthy
-          amount of coffee, TypeScript, and questionable life choices.
-        </p>
+        <main className="flex flex-1 items-center py-12 sm:py-16 lg:py-20">
+          <section className="w-full">
+            <p className="mb-6 text-sm font-medium uppercase tracking-[0.24em] text-text-secondary">
+              A quiet place for thinking
+            </p>
 
-        <div
-          className="
-            mx-auto
-            max-w-lg
-            rounded-2xl
-            border
-            border-zinc-200
-            dark:border-zinc-800
-            bg-white
-            dark:bg-zinc-900
-            p-6
-            text-left
-            font-mono
-            text-sm
-          "
-        >
-          <p className="text-red-500">
-            Error: Homepage not implemented
-          </p>
+            <h1
+              className="max-w-3xl text-4xl font-semibold tracking-[-0.03em] text-text-primary sm:text-5xl lg:text-6xl"
+              style={{ fontFamily: "var(--font-family-serif)" }}
+            >
+              Read with focus. Write with clarity.
+            </h1>
 
-          <p className="mt-2 text-zinc-500">
-            at buildAmazingPortfolio()
-          </p>
+            <p
+              className="mt-6 max-w-2xl text-lg leading-8 text-text-secondary sm:text-xl"
+              style={{ maxWidth: "var(--max-reading-width)" }}
+            >
+              Repeat is a calm knowledge environment for reading, writing, and returning to ideas over time.
+            </p>
 
-          <p className="text-zinc-500">
-            at consumeCoffee()
-          </p>
+            <div className="mt-8">
+              <Button asChild variant="default">
+                <Link to="/2295989">Open a sample article</Link>
+              </Button>
+            </div>
+          </section>
+        </main>
 
-          <p className="text-zinc-500">
-            at procrastinate()
-          </p>
-
-          <p className="mt-4 text-green-500">
-            Status: Work in progress...
-          </p>
-        </div>
-
-        <p className="mt-8 text-sm text-zinc-500">
-          In the meantime, open a blog directly using its article ID.
-        </p>
-
-        <Link
-          to="/2295989"
-          className="
-            mt-4
-            inline-flex
-            items-center
-            rounded-xl
-            border
-            border-zinc-200
-            dark:border-zinc-800
-            px-5
-            py-3
-            text-sm
-            font-medium
-            hover:bg-zinc-100
-            dark:hover:bg-zinc-900
-            transition-colors
-          "
-        >
-          View Sample Article →
-        </Link>
+        <footer className="border-t border-border pt-6 text-sm text-text-secondary">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p>Repeat · Thoughtful reading, written to last.</p>
+            <div className="flex items-center gap-3">
+              <Link to="/2295989" className="transition-colors hover:text-text-primary">
+                Read sample
+              </Link>
+              <Separator orientation="vertical" className="h-4" />
+              <span>Built for calm attention</span>
+            </div>
+          </div>
+        </footer>
       </div>
     </div>
   );
