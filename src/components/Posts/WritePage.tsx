@@ -147,7 +147,7 @@ const Editor = ({ post }: { post?: Post }) => {
         {post && <button type="button" disabled={busy} onClick={remove} className="cursor-pointer text-sm text-error underline">Delete</button>}
       </div>
       <p className="text-sm text-text-muted">
-        {isKept ? "What you type stays in this browser until you save it. Drafts are private." : "This browser cannot keep unsaved text, so save before you leave."}
+        {isKept ? "What you type stays in this browser until you save it. Drafts are private. Published posts can be sent to Google Gemini to answer readers' questions." : "This browser cannot keep unsaved text, so save before you leave."}
       </p>
     </div>
   );

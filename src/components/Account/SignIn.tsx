@@ -28,7 +28,7 @@ export const SignIn = () => {
   return (
     <Page title={title}>
       <h1 className="text-3xl font-bold">{title}</h1>
-      <p className="mt-3 text-text-secondary">You need an account to write. Reading and saving articles needs none.</p>
+      <p className="mt-3 text-text-secondary">You need an account to write or to ask this blog. Reading and saving articles needs none.</p>
       <form onSubmit={submit} className="mt-8 max-w-md space-y-5">
         {isNew && (
           <>

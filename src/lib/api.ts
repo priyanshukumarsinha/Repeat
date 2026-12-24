@@ -121,3 +121,10 @@ export interface Like {
 
 export const getLike = (postId: string, signal?: AbortSignal) => call<Like>("GET", `/blog/${postId}/like`, undefined, signal);
 export const toggleLike = (postId: string) => call<Like>("POST", `/blog/${postId}/like`);
+
+export interface Answer {
+  answer: string | null; // null when no post holds the answer
+  sources: { postId: string; title: string; authorName: string; excerpt: string }[];
+}
+
+export const askPosts = (question: string) => call<Answer>("POST", "/ask", { question });

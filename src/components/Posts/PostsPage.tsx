@@ -14,6 +14,7 @@ export const PostsPage = () => {
   return (
     <Page title={tag ? `#${tag}` : "Posts"}>
       <h1 className="text-3xl font-bold break-words">{tag ? `#${tag}` : "Written on Repeat"}</h1>
+      <p className="mt-3 text-text-secondary">Looking for one fact? <Link to="/ask" className="underline">Ask this blog</Link>.</p>
       {tag && <Link to="/posts" className="mt-3 inline-block text-sm text-text-secondary underline">All posts</Link>}
       {!tag && <Search key={q} start={q} onSearch={(text) => setParams(text ? { q: text } : {})} />}
       <div className="mt-8">
