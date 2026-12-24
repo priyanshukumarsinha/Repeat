@@ -1,165 +1,51 @@
-import axios from "axios";
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, ScrollRestoration, useParams } from "react-router-dom";
+import { getArticlesBy, getProfile } from "../../../lib/devto";
+import { useLoad } from "../../../lib/useLoad";
+import { BlogDiv } from "../OtherArticles/BlogDiv";
 
-interface UserProfileData {
-  name: string;
-  username: string;
-  profile_image: string;
-  location?: string;
-  website_url?: string;
-  joined_at?: string;
-  github_username?: string;
-  twitter_username?: string;
-}
+const load = async (username: string, signal: AbortSignal) => {
+  const [profile, articles] = await Promise.all([getProfile(username, signal), getArticlesBy(username, signal)]);
+  return { profile, articles };
+};
 
 export const UserProfile = () => {
-  const { username } = useParams<{ username: string }>();
+  const { username = "" } = useParams();
+  const { data, error } = useLoad(username, load);
 
-  const [userProfile, setUserProfile] =
-    useState<UserProfileData | null>(null);
+  if (error) throw error; // shown by the error page of the route
+  if (!data) return <p className="max-w-3xl mx-auto px-4 py-20 text-text-muted">Loading the author...</p>;
 
-  const [error, setError] = useState<Error | null>(null);
-
-  useEffect(() => {
-    const fetchUserProfile = async () => {
-      try {
-        if (!username) {
-          throw new Error("User not found");
-        }
-
-        const response = await axios.get(
-          `https://dev.to/api/users/by_username?url=${username}`
-        );
-
-        if (!response.data) {
-          throw new Error("User not found");
-        }
-
-        setUserProfile(response.data);
-      } catch (err) {
-        console.error(err);
-
-        setError(
-          err instanceof Error
-            ? err
-            : new Error("Failed to load user profile")
-        );
-      }
-    };
-
-    fetchUserProfile();
-  }, [username]);
-
-  if (error) {
-    throw error;
-  }
-
-  if (!userProfile) {
-    return (
-      <div className="max-w-3xl mx-auto px-4 py-8">
-        <div className="text-center py-20">
-          <div className="text-6xl mb-4">👨‍💻</div>
-
-          <h1 className="text-3xl font-bold mb-4">
-            Loading developer...
-          </h1>
-
-          <p className="text-zinc-500">
-            Looking through commits and Stack Overflow posts...
-          </p>
-        </div>
-      </div>
-    );
-  }
+  const { profile, articles } = data;
+  // people type this address themselves, so accept only ordinary web links
+  const website = profile.website_url && /^https?:\/\//i.test(profile.website_url) ? profile.website_url : null;
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
-      <div className="flex items-center gap-4 mb-8">
-        <img
-          src={userProfile.profile_image}
-          alt={userProfile.name}
-          className="h-20 w-20 rounded-full ring-1 ring-zinc-700"
-        />
-
-        <div>
-          <h1 className="text-3xl font-bold">
-            {userProfile.name}
-          </h1>
-
-          <p className="text-zinc-500">
-            @{userProfile.username}
-          </p>
+      <ScrollRestoration />
+      <Link to="/" className="text-sm text-text-secondary hover:text-text-primary">← Repeat</Link>
+      <div className="flex items-center gap-4 mt-8">
+        <img src={profile.profile_image} alt="" className="h-20 w-20 rounded-full ring-1 ring-border" />
+        <div className="min-w-0">
+          <h1 className="text-3xl font-bold break-words">{profile.name}</h1>
+          <p className="text-text-muted">@{profile.username}</p>
         </div>
       </div>
+      {profile.summary && <p className="mt-6 text-text-secondary">{profile.summary}</p>}
+      <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-text-muted">
+        {profile.location && <span>{profile.location}</span>}
+        <span>Joined {profile.joined_at}</span>
+        {website && <a href={website} target="_blank" rel="noopener noreferrer" className="underline">Website</a>}
+        {profile.github_username && (
+          <a href={`https://github.com/${encodeURIComponent(profile.github_username)}`} target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>
+        )}
+      </p>
 
-      <div
-        className="
-          rounded-2xl
-          border
-          border-zinc-200
-          dark:border-zinc-800
-          bg-white
-          dark:bg-zinc-900
-          p-6
-        "
-      >
-        <h2 className="font-semibold mb-4">
-          Profile Information
-        </h2>
-
-        <div className="space-y-3 text-sm">
-          <p>
-            <span className="text-zinc-500">
-              Location:
-            </span>{" "}
-            {userProfile.location || "Unknown"}
-          </p>
-
-          <p>
-            <span className="text-zinc-500">
-              Website:
-            </span>{" "}
-            {userProfile.website_url || "Not provided"}
-          </p>
-
-          <p>
-            <span className="text-zinc-500">
-              Joined:
-            </span>{" "}
-            {userProfile.joined_at || "Unknown"}
-          </p>
-
-          <p>
-            <span className="text-zinc-500">
-              GitHub:
-            </span>{" "}
-            {userProfile.github_username || "Not linked"}
-          </p>
-
-          <p>
-            <span className="text-zinc-500">
-              Twitter:
-            </span>{" "}
-            {userProfile.twitter_username || "Not linked"}
-          </p>
-        </div>
-      </div>
-
-      <div
-        className="
-          mt-8
-          rounded-xl
-          border
-          border-yellow-500/20
-          bg-yellow-500/5
-          p-4
-          text-sm
-          text-yellow-500
-        "
-      >
-        🚧 User profile pages are currently under construction.
-        More features coming soon.
+      <h2 className="mt-12 mb-6 text-2xl font-bold">Articles ({articles.length === 100 ? "latest 100" : articles.length})</h2>
+      {articles.length === 0 && <p className="text-text-muted">No articles yet.</p>}
+      <div className="grid gap-4">
+        {articles.map(({ id, title, description, reading_time_minutes }) => (
+          <BlogDiv key={id} id={id} title={title} description={description} note={`${reading_time_minutes} min read`} />
+        ))}
       </div>
     </div>
   );

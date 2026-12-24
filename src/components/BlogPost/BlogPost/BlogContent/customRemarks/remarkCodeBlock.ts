@@ -1,15 +1,13 @@
+import type { Root } from "mdast";
 import { visit } from "unist-util-visit";
 
 export function remarkCodeBlock() {
-  return (tree: any) => {
-    visit(tree, "code", (node: any) => {
-      node.data ||= {};
-
-      node.data.hName = "code-block";
-
-      node.data.hProperties = {
-        language: node.lang || "text",
-        code: node.value,
+  return (tree: Root) => {
+    visit(tree, "code", (node) => {
+      node.data = {
+        ...node.data,
+        hName: "code-block",
+        hProperties: { language: node.lang || "text", code: node.value },
       };
     });
   };

@@ -1,33 +1,19 @@
-import { useNavigate } from "react-router-dom";
-import { BlogAuthorSkeleton } from "./Skeleton/BlogAuthorSkeleton";
+import { Link } from "react-router-dom";
+import type { ArticleSummary } from "../../../lib/devto";
 
-
-export function BlogAuthor({ author, publishedDate }: any) {
-  if(author.name === "Loading ..." || publishedDate === "Loading ...") {
-    return <BlogAuthorSkeleton />;
-  }
-
-  const navigate = useNavigate();
-
-  const handleAuthorClick = () => {
-    navigate(`/u/${author.username}`);
-  }
+export function BlogAuthor({ article }: { article: ArticleSummary }) {
+  const { user, published_at, reading_time_minutes } = article;
+  const date = new Date(published_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
   return (
     <div className="mb-8 flex items-center gap-3">
-      <img
-        src={author.profile_image_90}
-        alt={author.name}
-        className="h-11 w-11 rounded-full ring-1 ring-zinc-700"
-      />
-
+      <img src={user.profile_image_90} alt="" className="h-11 w-11 rounded-full ring-1 ring-border" />
       <div>
-        <p className="font-medium text-zinc-100 cursor-pointer hover:text-blue-500" onClick={handleAuthorClick}>
-          {author.name}
-        </p>
-
-        <p className="text-sm text-zinc-400">
-          Posted on {publishedDate}
+        <Link to={`/u/${user.username}`} className="font-medium text-text-primary hover:underline">
+          {user.name}
+        </Link>
+        <p className="text-sm text-text-muted">
+          {date} · {reading_time_minutes} min read
         </p>
       </div>
     </div>
