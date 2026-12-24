@@ -11,6 +11,7 @@ A quiet place to read and write. Open any article from [dev.to](https://dev.to),
 **Read, without an account**
 
 - Opens an article from a dev.to link, or an author from a username
+- Shows posts written on Repeat in the same reader, with search and topics
 - Saves articles, and remembers how far you read. Both stay in your browser, so clearing its data removes them.
 - Shows code blocks, images, YouTube videos and comments
 - Can be installed from the browser
@@ -20,6 +21,7 @@ A quiet place to read and write. Open any article from [dev.to](https://dev.to),
 - Write in Markdown with a preview, pictures and up to five topics
 - Keep private drafts, publish, edit, or move a post back to drafts
 - Text that is not saved yet survives a closed tab
+- Like and comment on posts written here
 - Change your details or password, or delete the account with everything in it
 
 ## Try it on your computer
@@ -60,6 +62,7 @@ The API began as a copy of the one in [Vichaar](https://github.com/priyanshukuma
 | `/` | Search box, unfinished and saved articles |
 | `/:articleId` or `/:username/:slug` | An article from dev.to |
 | `/u/:username` | An author on dev.to |
+| `/posts` | Everything written on Repeat, with a search |
 | `/p/:id` | A post written on Repeat |
 | `/w/:username` | A writer on Repeat |
 | `/write`, `/me`, `/settings` | Writing, your posts and your account |

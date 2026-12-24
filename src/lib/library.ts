@@ -1,7 +1,11 @@
+import type { PostSummary } from "./api";
 import type { ArticleSummary } from "./devto";
 
 // Saved articles and reading progress. They stay in this browser, so no account is needed.
-export type Card = Pick<ArticleSummary, "id" | "title" | "description" | "reading_time_minutes"> & { author: string };
+// Articles from dev.to have a number, and posts written on Repeat have a text id.
+export type Card = Pick<ArticleSummary, "title" | "description" | "reading_time_minutes"> & { id: number | string; author: string };
+
+export const pageOf = (id: Card["id"]) => (typeof id === "string" ? `/p/${id}` : `/${id}`);
 
 export interface Progress {
   card: Card;
@@ -28,7 +32,15 @@ export const cardOf = ({ id, title, description, reading_time_minutes, user }: A
   author: user.name,
 });
 
-const isCard = (card: Partial<Card> | null | undefined) => typeof card?.id === "number" && typeof card.title === "string";
+export const cardOfPost = ({ id, title, subHeading, readTime, authorName }: PostSummary): Card => ({
+  id,
+  title,
+  description: subHeading,
+  reading_time_minutes: readTime,
+  author: authorName,
+});
+
+const isCard = (card: Partial<Card> | null | undefined) => (typeof card?.id === "number" || typeof card?.id === "string") && typeof card.title === "string";
 
 // Entries that cannot be read are left out, so a damaged one never breaks the page
 export const readLibrary = (store: Store): Library => {
@@ -49,7 +61,7 @@ const write = (store: Store, library: Library) => {
   return library;
 };
 
-export const isSaved = ({ saved }: Library, id: number) => saved.some((card) => card.id === id);
+export const isSaved = ({ saved }: Library, id: Card["id"]) => saved.some((card) => card.id === id);
 
 export const toggleSaved = (store: Store, card: Card) => {
   const library = readLibrary(store);
@@ -63,7 +75,7 @@ export const saveProgress = (store: Store, card: Card, fraction: number, readAt 
   return write(store, { ...library, reading: [{ card, fraction, readAt }, ...others].slice(0, MOST_READING) });
 };
 
-export const progressOf = ({ reading }: Library, id: number) => reading.find(({ card }) => card.id === id)?.fraction ?? 0;
+export const progressOf = ({ reading }: Library, id: Card["id"]) => reading.find(({ card }) => card.id === id)?.fraction ?? 0;
 
 // Started but not finished
 export const unfinished = ({ reading }: Library) => reading.filter(({ fraction }) => fraction > 0.02 && fraction < DONE);

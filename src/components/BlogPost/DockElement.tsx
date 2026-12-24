@@ -5,8 +5,7 @@ import { FaBookmark, FaRegBookmark, FaRegComment } from "react-icons/fa";
 import { FaCheck } from "react-icons/fa6";
 import { IoShareSocialOutline } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
-import type { Article } from "../../lib/devto";
-import { cardOf, isSaved, readLibrary, toggleSaved } from "../../lib/library";
+import { isSaved, readLibrary, toggleSaved, type Card } from "../../lib/library";
 import { cn } from "./lib/utils.ts";
 import { buttonVariants } from "./ui/button";
 import { Dock, DockIcon } from "./ui/dock";
@@ -40,20 +39,19 @@ const DockButton = ({ name, icon: Icon, onClick, isOn }: DockButtonProps) => (
 );
 
 interface DockElementProps {
-  article: Article | null; // null while it loads
-  commentRef: React.RefObject<HTMLDivElement | null>;
+  card: Card | null; // null while it loads
 }
 
-export default function DockElement({ article, commentRef }: DockElementProps) {
+export default function DockElement({ card }: DockElementProps) {
   const navigate = useNavigate();
-  const [saved, setSaved] = useState(() => article !== null && isSaved(readLibrary(localStorage), article.id));
+  const [saved, setSaved] = useState(() => card !== null && isSaved(readLibrary(localStorage), card.id));
   const [shared, setShared] = useState(false);
   const [problem, setProblem] = useState("");
 
   const toggle = () => {
-    if (!article) return;
+    if (!card) return;
     try {
-      setSaved(isSaved(toggleSaved(localStorage, cardOf(article)), article.id));
+      setSaved(isSaved(toggleSaved(localStorage, card), card.id));
       setProblem("");
     } catch {
       setProblem("This browser could not save the article.");
@@ -70,7 +68,7 @@ export default function DockElement({ article, commentRef }: DockElementProps) {
     }
   };
 
-  const openComments = () => commentRef.current?.scrollIntoView({ behavior: "smooth" });
+  const openComments = () => document.getElementById("comments")?.scrollIntoView({ behavior: "smooth" });
 
   return (
     <TooltipProvider>

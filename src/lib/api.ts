@@ -97,3 +97,27 @@ export const deletePost = (id: string) => call("DELETE", `/blog/${id}`);
 
 // Saves a picture and returns its address
 export const uploadPicture = async (picture: Blob) => (await call<{ url: string }>("POST", "/image", picture)).url;
+
+export interface PostComment {
+  id: string;
+  content: string;
+  authorId: string;
+  authorName: string;
+  publishDate: string;
+}
+
+export const getPostComments = async (postId: string, signal?: AbortSignal) =>
+  (await call<{ comments: PostComment[] }>("GET", `/blog/${postId}/comments`, undefined, signal)).comments;
+
+export const addComment = async (postId: string, comment: string) =>
+  (await call<{ comment: PostComment }>("POST", `/blog/${postId}/comment`, { comment })).comment;
+
+export const deleteComment = (postId: string, id: string) => call("DELETE", `/blog/${postId}/comment/${id}`);
+
+export interface Like {
+  liked: boolean;
+  likesCount: number;
+}
+
+export const getLike = (postId: string, signal?: AbortSignal) => call<Like>("GET", `/blog/${postId}/like`, undefined, signal);
+export const toggleLike = (postId: string) => call<Like>("POST", `/blog/${postId}/like`);

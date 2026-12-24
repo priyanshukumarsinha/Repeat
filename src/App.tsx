@@ -10,6 +10,7 @@ import { Settings } from './components/Account/Settings'
 import { MyPosts } from './components/Posts/MyPosts'
 import { PostPage } from './components/Posts/PostPage'
 import { EditPage, WritePage } from './components/Posts/WritePage'
+import { PostsPage } from './components/Posts/PostsPage'
 import { WriterPage } from './components/Posts/WriterPage'
 
 const router = createBrowserRouter([
@@ -20,6 +21,7 @@ const router = createBrowserRouter([
   { path: "/u/:username", element: <UserProfile />, errorElement: <ErrorPage what="author" /> },
 
   // posts written on Repeat
+  { path: "/posts", element: <PostsPage /> },
   { path: "/p/:id", element: <PostPage />, errorElement: <ErrorPage what="post" from="Repeat" /> },
   { path: "/p/:id/edit", element: <NeedsAccount><EditPage /></NeedsAccount>, errorElement: <ErrorPage what="post" from="Repeat" /> },
   { path: "/w/:username", element: <WriterPage />, errorElement: <ErrorPage what="writer" from="Repeat" /> },

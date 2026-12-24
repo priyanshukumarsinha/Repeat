@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getArticle, NotFoundError, pageFor } from "../src/lib/devto";
-import { fractionRead, isSaved, progressOf, readLibrary, saveProgress, toggleSaved, unfinished, type Card } from "../src/lib/library";
+import { fractionRead, isSaved, pageOf, progressOf, readLibrary, saveProgress, toggleSaved, unfinished, type Card } from "../src/lib/library";
 
 const memory = (value: string | null = null) => ({
   getItem: () => value,
@@ -17,6 +17,17 @@ describe("saved articles", () => {
     toggleSaved(store, card(1));
     expect(isSaved(readLibrary(store), 1)).toBe(false);
     expect(isSaved(readLibrary(store), 2)).toBe(true);
+  });
+
+  it("hold articles from dev.to and posts from Repeat, and open the right page", () => {
+    const store = memory();
+    toggleSaved(store, card(1));
+    toggleSaved(store, { ...card(1), id: "1" }); // the same characters, but another article
+    saveProgress(store, { ...card(1), id: "1" }, 0.5);
+    expect(readLibrary(store).saved.map(({ id }) => pageOf(id))).toEqual(["/p/1", "/1"]);
+    expect(progressOf(readLibrary(store), 1)).toBe(0);
+    toggleSaved(store, card(1));
+    expect(isSaved(readLibrary(store), "1")).toBe(true);
   });
 
   it("survive damaged storage", () => {

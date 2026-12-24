@@ -1,7 +1,10 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { getPosts, hasAccounts } from "../../../lib/api";
 import { pageFor } from "../../../lib/devto";
-import { readLibrary, toggleSaved, unfinished } from "../../../lib/library";
+import { pageOf, readLibrary, toggleSaved, unfinished } from "../../../lib/library";
+import { useLoad } from "../../../lib/useLoad";
+import { PostCard } from "../../Posts/PostCard";
 import { SiteFooter } from "../../Site/SiteFooter";
 import { SiteHeader } from "../../Site/SiteHeader";
 import { SolidButton } from "../../Site/SolidButton";
@@ -31,10 +34,10 @@ export const HomePage = () => {
             className="max-w-3xl text-4xl font-semibold tracking-[-0.03em] sm:text-5xl lg:text-6xl"
             style={{ fontFamily: "var(--font-family-serif)" }}
           >
-            Read dev.to with focus.
+            {hasAccounts ? "Read and write with focus." : "Read dev.to with focus."}
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-text-secondary">
-            A quiet page for articles from dev.to. Save them, stop when you like, and come back to the same place. No account needed.
+            A quiet page for articles from dev.to{hasAccounts && " and posts written here"}. Save them, stop when you like, and come back to the same place. No account needed.
           </p>
 
           <form onSubmit={open} className="mt-8 flex max-w-2xl flex-col gap-3 sm:flex-row">
@@ -58,7 +61,7 @@ export const HomePage = () => {
               <h2 className="mb-6 text-xl font-semibold">Continue reading</h2>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {reading.map(({ card, fraction }) => (
-                  <BlogDiv key={card.id} to={`/${card.id}`} title={card.title} note={`${card.author} · ${Math.round(fraction * 100)}% read`} />
+                  <BlogDiv key={card.id} to={pageOf(card.id)} title={card.title} note={`${card.author} · ${Math.round(fraction * 100)}% read`} />
                 ))}
               </div>
             </section>
@@ -69,7 +72,7 @@ export const HomePage = () => {
             {library.saved.length === 0 && <p className="text-text-muted">Articles you save appear here. They stay in this browser.</p>}
             <div className="grid gap-4 sm:grid-cols-2">
               {library.saved.map((card) => (
-                <BlogDiv key={card.id} to={`/${card.id}`} title={card.title} description={card.description} note={`${card.author} · ${card.reading_time_minutes} min read`}>
+                <BlogDiv key={card.id} to={pageOf(card.id)} title={card.title} description={card.description} note={`${card.author} · ${card.reading_time_minutes} min read`}>
                   <button
                     type="button"
                     aria-label={`Remove ${card.title}`}
@@ -82,10 +85,29 @@ export const HomePage = () => {
               ))}
             </div>
           </section>
+          {hasAccounts && <NewPosts />}
         </main>
 
         <SiteFooter />
       </div>
     </div>
+  );
+};
+
+// The latest posts written on Repeat. If they cannot be loaded, reading dev.to still works.
+const NewPosts = () => {
+  const { data } = useLoad("blogs", getPosts);
+  if (!data || data.blogs.length === 0) return null;
+
+  return (
+    <section className="mt-16">
+      <div className="mb-6 flex items-baseline justify-between gap-4">
+        <h2 className="text-xl font-semibold">Written on Repeat</h2>
+        <Link to="/posts" className="shrink-0 text-sm text-text-secondary underline underline-offset-4">See all</Link>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {data.blogs.slice(0, 4).map((post) => <PostCard key={post.id} post={post} />)}
+      </div>
+    </section>
   );
 };

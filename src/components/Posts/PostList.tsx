@@ -5,13 +5,14 @@ import { PostCard } from "./PostCard";
 
 interface PostListProps {
   list: string; // such as "blogs" or "drafts"
+  filter?: { q?: string; tag?: string };
   empty: string;
   page?: number;
 }
 
 // Ten posts and a button for the next ten, which are another list like this one
-export const PostList = ({ list, empty, page = 1 }: PostListProps) => {
-  const { data, error } = useLoad(`${list}?page=${page}`, getPosts);
+export const PostList = ({ list, filter, empty, page = 1 }: PostListProps) => {
+  const { data, error } = useLoad(`${list}?${new URLSearchParams({ ...filter, page: String(page) })}`, getPosts);
   const [more, setMore] = useState(false);
 
   if (error) return <p role="alert" className="text-text-muted">{error.message}</p>;
@@ -23,7 +24,7 @@ export const PostList = ({ list, empty, page = 1 }: PostListProps) => {
       {data.blogs.map((post) => <PostCard key={post.id} post={post} />)}
       {data.hasMore &&
         (more ? (
-          <PostList list={list} empty="No more posts." page={page + 1} />
+          <PostList list={list} filter={filter} empty="No more posts." page={page + 1} />
         ) : (
           <button type="button" onClick={() => setMore(true)} className="cursor-pointer justify-self-center py-3 text-sm text-text-secondary underline underline-offset-4">
             Show more
