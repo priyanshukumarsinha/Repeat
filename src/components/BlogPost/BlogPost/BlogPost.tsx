@@ -1,70 +1,41 @@
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
+import { getArticle } from "../../../lib/devto";
+import { cardOf } from "../../../lib/library";
+import { useLoad } from "../../../lib/useLoad";
+import { OtherArticles } from "../OtherArticles/OtherArticles";
 import { BlogAuthor } from "./BlogAuthor";
 import { BlogContent } from "./BlogContent/BlogContent";
 import { BlogTitle } from "./BlogTitle";
 import { Comments } from "./Comments";
-import axios from "axios";
-import { OtherArticles } from "../OtherArticles/OtherArticles";
+import { Reader } from "./Reader";
+import { ReadingProgress } from "./ReadingProgress";
 
-interface BlogPostProps {
-    articleId: string;
-    commentRef: React.RefObject<HTMLDivElement | null>;
-}
+// An article from dev.to
+export function BlogPost({ address }: { address: string }) {
+  const { data: article, error } = useLoad(address, getArticle);
+  const card = useMemo(() => (article ? cardOf(article) : null), [article]);
 
-export function BlogPost({ articleId, commentRef }: BlogPostProps) {
-    const [blogData, setBlogData] = useState<any>({
-        content: "Loading ...",
-        title: "Loading ...",
-        author: {},
-        publishedDate: "Loading ...",
-        comments: ["Loading ..."],
-    });
-    const [error, setError] = useState<string | null>(null);
+  if (error) throw error; // shown by the error page of the route
 
-    useEffect(() => {
-        const getArticleById = async (articleId: string) => {
-            try {
-                const response = await axios.get(`https://dev.to/api/articles/${articleId}`);
-                console.log(response);
-
-                const date = new Date(response.data.published_at);
-
-                const formattedDate = date.toLocaleDateString("en-GB", {
-                    day: "numeric",
-                    month: "short",
-                    year: "numeric",
-                });
-
-                const commentsResponse = await axios.get(`https://dev.to/api/comments?a_id=${articleId}`);
-                setBlogData((prev: any) => ({
-                    ...prev,
-                    content: response.data.body_markdown,
-                    title: response.data.title,
-                    publishedDate: formattedDate,
-                    author: response.data.user,
-                    comments: commentsResponse.data
-                }));
-            } catch (error) {
-                setError("Failed to load article data. Please try again later.");
-            }
-        }
-
-        getArticleById(articleId);
-
-    }, [])
-
-    if(error){
-        throw new Error(error);
-    }
-    return (
-        <div className="max-w-3xl mx-auto px-4 py-8"
-        >
-            <BlogAuthor author={blogData.author} publishedDate={blogData.publishedDate} />
-            <BlogTitle title={blogData.title} />
-            <BlogContent content={blogData.content} />
-            <Comments comments={blogData.comments} commentRef={commentRef} />
-            <OtherArticles username={blogData.author.username} />
-
-        </div>
-    )
+  return (
+    <Reader card={card}>
+      {article && card && (
+        <>
+          <BlogAuthor
+            name={article.user.name}
+            to={`/u/${article.user.username}`}
+            picture={article.user.profile_image_90}
+            date={article.published_at}
+            minutes={article.reading_time_minutes}
+          />
+          <BlogTitle title={article.title} />
+          <ReadingProgress key={article.id} card={card}>
+            <BlogContent content={article.body_markdown} />
+          </ReadingProgress>
+          <Comments key={`comments-${article.id}`} article={article} />
+          <OtherArticles key={`more-${article.id}`} author={article.user} currentId={article.id} />
+        </>
+      )}
+    </Reader>
+  );
 }

@@ -1,5 +1,7 @@
 # Product Roadmap
 
+> **Later ideas.** This is the early plan for a much larger product, and most of it is not built. The [main README](../README.md) says what Repeat does today.
+
 ## Purpose
 
 This roadmap translates the vision of Repeat into a disciplined sequence of product milestones. It provides investors, designers, engineers, and product managers with a shared view of how the platform will mature from foundation to public launch.

@@ -1,27 +1,88 @@
 # Repeat
 
-## Purpose
+A quiet place to read and write. Open any article from [dev.to](https://dev.to), or write your own.
 
-Repeat is an AI-native publishing platform designed to make reading, understanding, remembering, writing, organizing, and discovering knowledge feel effortless. This repository is the foundation for a product that will evolve from a polished reading experience into a full knowledge operating system for creators and knowledge workers.
+[Live site](https://repeat-seven.vercel.app)
 
-## Product Positioning
+> **Status: in progress.** The live site is the dev.to reader. Accounts and writing are built, but their server is not online yet.
 
-Repeat combines the clarity of a reading experience, the intelligence of a personal knowledge assistant, and the network effects of a publishing community. The long-term vision is to make AI feel invisible: helpful when needed, quiet when not, and always aligned with the reader's intent.
+## What it does
 
-## Documentation Map
+**Read, without an account**
 
-- [docs/README.md](docs/README.md) — entry point for the company and engineering handbook
-- [docs/vision.md](docs/vision.md) — strategic vision and long-term ambition
-- [docs/roadmap.md](docs/roadmap.md) — milestone plan from foundation to public launch
-- [docs/product/overview.md](docs/product/overview.md) — product definition and scope
-- [docs/architecture/overview.md](docs/architecture/overview.md) — technical direction
-- [docs/ux/design-principles.md](docs/ux/design-principles.md) — experience principles
-- [docs/engineering/coding-standards.md](docs/engineering/coding-standards.md) — operating standards
+- Opens an article from a dev.to link, or an author from a username
+- Shows posts written on Repeat in the same reader, with search and topics
+- Saves articles, and remembers how far you read. Both stay in your browser, so clearing its data removes them.
+- Shows code blocks, images, YouTube videos and comments
+- Can be installed from the browser
 
-## Current Repository Status
+**Write, with an account**
 
-This repository currently serves as the frontend foundation for a content-first product experience with rich article rendering, interactive content blocks, and a strong reading-first interface. The documentation in this repository is intended to guide product, design, engineering, and AI decisions as the platform evolves.
+- Write in Markdown with a preview, pictures and up to five topics
+- Keep private drafts, publish, edit, or move a post back to drafts
+- Text that is not saved yet survives a closed tab
+- Ask this blog: get an answer taken only from published posts, with links to the posts it used
+- Like and comment on posts written here
+- Change your details or password, or delete the account with everything in it
 
-## Revision History
+## Try it on your computer
 
-- 2026-07-25 — Initial startup-grade documentation foundation published.
+You need Node.js 22 or later. No keys or database are needed.
+
+```bash
+cd backend
+npm install
+npm run demo        # the API with sample posts, forgotten when it stops
+```
+
+In a second terminal, in the main folder:
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Sign in as `demo` with the password `demo123`. Only "Ask this blog" needs a `GEMINI_API_KEY`. Without `.env.local`, only the dev.to reader is shown.
+
+## How it is built
+
+| Part | Built with |
+| --- | --- |
+| Site | React, TypeScript, Tailwind CSS, Vite |
+| API, in `backend/` | Hono on Cloudflare Workers, Zod |
+| Database | PostgreSQL with Prisma ORM and Prisma Accelerate |
+| AI | Gemini for embeddings and answers, pgvector for search |
+| Tests | Vitest, with a real PostgreSQL (PGlite) for the API |
+
+The API began as a copy of the one in [Vichaar](https://github.com/priyanshukumarsinha/Vichaar), an earlier project. The two are separate: each has its own code, database, accounts and keys.
+
+## Pages
+
+| Address | Shows |
+| --- | --- |
+| `/` | Search box, unfinished and saved articles |
+| `/:articleId` or `/:username/:slug` | An article from dev.to |
+| `/u/:username` | An author on dev.to |
+| `/posts` | Everything written on Repeat, with a search |
+| `/p/:id` | A post written on Repeat |
+| `/w/:username` | A writer on Repeat |
+| `/ask` | Ask this blog |
+| `/write`, `/me`, `/settings` | Writing, your posts and your account |
+
+## Tests
+
+Run `npm test` and `npm run lint` in the main folder, and `npm test` in `backend`. GitHub runs them on every pull request.
+
+## Put the API online
+
+[backend/README.md](backend/README.md) has the steps.
+
+## Limits
+
+- "Ask this blog" reads only posts written on Repeat, not dev.to articles. It has not been tested with the real Gemini yet, so there is no quality score.
+- There is no "forgot password" email. An account without its password cannot be opened.
+- Pictures are kept in the database, at up to 500 KB each after the browser shrinks them. GIFs lose their movement.
+- Nothing slows down repeated password guesses yet, apart from Cloudflare's own protection.
+
+The `docs/` folder holds early ideas for a much larger product. Most of it is not built.

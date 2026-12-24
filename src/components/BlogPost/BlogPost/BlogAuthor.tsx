@@ -1,33 +1,33 @@
-import { useNavigate } from "react-router-dom";
-import { BlogAuthorSkeleton } from "./Skeleton/BlogAuthorSkeleton";
+import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 
+interface BlogAuthorProps {
+  name: string;
+  to: string; // the author's page
+  picture?: string;
+  date: string | null; // null for a draft
+  minutes: number;
+  children?: ReactNode; // links beside the date
+}
 
-export function BlogAuthor({ author, publishedDate }: any) {
-  if(author.name === "Loading ..." || publishedDate === "Loading ...") {
-    return <BlogAuthorSkeleton />;
-  }
-
-  const navigate = useNavigate();
-
-  const handleAuthorClick = () => {
-    navigate(`/u/${author.username}`);
-  }
+export function BlogAuthor({ name, to, picture, date, minutes, children }: BlogAuthorProps) {
+  const day = date ? new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "Draft";
 
   return (
     <div className="mb-8 flex items-center gap-3">
-      <img
-        src={author.profile_image_90}
-        alt={author.name}
-        className="h-11 w-11 rounded-full ring-1 ring-zinc-700"
-      />
-
-      <div>
-        <p className="font-medium text-zinc-100 cursor-pointer hover:text-blue-500" onClick={handleAuthorClick}>
-          {author.name}
-        </p>
-
-        <p className="text-sm text-zinc-400">
-          Posted on {publishedDate}
+      {picture ? (
+        <img src={picture} alt="" className="h-11 w-11 rounded-full ring-1 ring-border" />
+      ) : (
+        <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface font-semibold uppercase ring-1 ring-border">
+          {[...name][0]}
+        </span>
+      )}
+      <div className="min-w-0">
+        <Link to={to} className="font-medium text-text-primary hover:underline break-words">
+          {name}
+        </Link>
+        <p className="text-sm text-text-muted">
+          {day} · {minutes} min read{children}
         </p>
       </div>
     </div>
