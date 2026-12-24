@@ -44,7 +44,7 @@ export const UserProfile = () => {
       {articles.length === 0 && <p className="text-text-muted">No articles yet.</p>}
       <div className="grid gap-4">
         {articles.map(({ id, title, description, reading_time_minutes }) => (
-          <BlogDiv key={id} id={id} title={title} description={description} note={`${reading_time_minutes} min read`} />
+          <BlogDiv key={id} to={`/${id}`} title={title} description={description} note={`${reading_time_minutes} min read`} />
         ))}
       </div>
     </div>

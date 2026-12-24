@@ -1,5 +1,7 @@
 # Repeat Documentation
 
+> **Later ideas.** This is the early plan for a much larger product, and most of it is not built. The [main README](../README.md) says what Repeat does today.
+
 ## Purpose
 
 This directory is the operating documentation for Repeat, an AI-native publishing platform preparing for scale. It is designed to serve product, design, engineering, AI, and executive stakeholders with a single source of truth.

@@ -19,7 +19,7 @@ export const OtherArticles = ({ author, currentId }: { author: Author; currentId
         </Link>
       </div>
       <div className="grid grid-cols-1 gap-4">
-        {others.map(({ id, title, description }) => <BlogDiv key={id} id={id} title={title} description={description} />)}
+        {others.map(({ id, title, description }) => <BlogDiv key={id} to={`/${id}`} title={title} description={description} />)}
       </div>
     </div>
   );

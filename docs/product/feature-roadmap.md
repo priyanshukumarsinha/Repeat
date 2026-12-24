@@ -1,5 +1,7 @@
 # Feature Roadmap
 
+> **Later ideas.** This is the early plan for a much larger product, and most of it is not built. The [main README](../../README.md) says what Repeat does today.
+
 ## Purpose
 
 This document organizes Repeat's product capabilities by maturity and value. It translates the strategic roadmap into a practical feature lens for teams.
