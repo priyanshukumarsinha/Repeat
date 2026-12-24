@@ -2,30 +2,17 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import './App.css'
 import { BlogPage } from './components/BlogPost/pages/BlogPage'
 import { HomePage } from './components/BlogPost/pages/HomePage'
-import { BlogNotFoundErrorPage } from './components/BlogPost/pages/BlogNotFoundErrorPage';
-import { UserNotFoundErrorPage } from './components/BlogPost/pages/UserNotFoundErrorPage';
-import { UserProfile } from './components/BlogPost/pages/UserProfile';
+import { ErrorPage } from './components/BlogPost/pages/ErrorPage'
+import { UserProfile } from './components/BlogPost/pages/UserProfile'
 
-function App() {
-  const router = createBrowserRouter([
-    {
-      path: "/",
-      element: <HomePage />,
-    },
-    {
-      path: "/:articleId",
-      element: <BlogPage />,
-      errorElement: <BlogNotFoundErrorPage />,
-    },
-    {
-      path: "/u/:username",
-      element: <UserProfile />, 
-      errorElement: <UserNotFoundErrorPage />,
-    }
-  ]);
-  return (
-    <RouterProvider router={router} />
-  )
-}
+const router = createBrowserRouter([
+  { path: "/", element: <HomePage /> },
+  { path: "/:articleId", element: <BlogPage />, errorElement: <ErrorPage what="article" /> },
+  // the same path as on dev.to, so a link works after changing only the site name
+  { path: "/:username/:slug", element: <BlogPage />, errorElement: <ErrorPage what="article" /> },
+  { path: "/u/:username", element: <UserProfile />, errorElement: <ErrorPage what="author" /> },
+])
+
+const App = () => <RouterProvider router={router} />
 
 export default App
